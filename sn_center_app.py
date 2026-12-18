@@ -3,6 +3,64 @@ import streamlit.components.v1 as components
 import datetime
 
 # ─────────────────────────────────────────────
+# 0. 신규 W-ASSET 성남센터 1인GA 업무허브 자동 이동 안내
+#    (기존 앱 코드는 아래에 그대로 보존되어 있습니다)
+# ─────────────────────────────────────────────
+NEW_PORTAL_URL = "https://wasset-sn.pages.dev/"
+REDIRECT_TO_NEW_PORTAL = True
+
+if REDIRECT_TO_NEW_PORTAL:
+    st.set_page_config(
+        page_title="W-ASSET 성남센터 1인GA 업무허브",
+        layout="centered",
+        page_icon="🏢",
+    )
+    st.markdown(
+        f'<meta http-equiv="refresh" content="0; url={NEW_PORTAL_URL}">',
+        unsafe_allow_html=True,
+    )
+    components.html(
+        f"""
+        <script>
+          (function() {{
+            var target = "{NEW_PORTAL_URL}";
+            try {{
+              window.top.location.replace(target);
+            }} catch (e1) {{
+              try {{
+                window.parent.location.replace(target);
+              }} catch (e2) {{
+                window.location.replace(target);
+              }}
+            }}
+          }})();
+        </script>
+        """,
+        height=0,
+    )
+    st.markdown(
+        """
+        <div style="text-align:center; padding: 36px 20px 18px;">
+          <div style="font-size: 2.2rem; margin-bottom: 10px;">🏢</div>
+          <h2 style="margin: 0 0 10px; font-weight: 800;">W-ASSET 성남센터 1인GA 업무허브</h2>
+          <p style="font-size: 1.05rem; color: #555; line-height: 1.6; margin: 0;">
+            포털 주소가 새 페이지로 이전되었습니다.<br />
+            잠시 후 자동으로 이동하며, 바로 이동되지 않으면 아래 버튼을 눌러주세요.
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.link_button(
+        "새 성남센터 업무허브 바로가기 ↗",
+        NEW_PORTAL_URL,
+        type="primary",
+        use_container_width=True,
+    )
+    st.caption(f"새 주소: {NEW_PORTAL_URL} (즐겨찾기·홈 화면 추가를 새 주소로 변경해 두시면 더 빠르게 접속됩니다.)")
+    st.stop()
+
+# ─────────────────────────────────────────────
 # 1. 페이지 설정
 # ─────────────────────────────────────────────
 st.set_page_config(page_title="더블유에셋 성남센터", layout="wide", page_icon="🏢")
